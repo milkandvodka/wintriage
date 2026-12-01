@@ -1,9 +1,9 @@
 ---
-name: laptop-doctor
+name: wintriage
 description: Evidence-first diagnosis and safe repair of Windows laptops and PCs - blue screens (BSOD) and crash dumps, Wi-Fi dropping or vanishing from the taskbar, devices like the camera not starting, sudden slowness/lag or a CPU stuck at low GHz, outdated or bad drivers, and auto-start bloat. Use this whenever someone says their Windows machine is slow, laggy, freezing, crashing, rebooting, disconnecting or "acting weird", asks to update or check drivers, or pastes another tool's or AI's diagnosis and wants it double-checked or applied - even if they never mention dumps, drivers or event logs.
 ---
 
-# Laptop Doctor
+# wintriage
 
 Diagnose a misbehaving Windows machine from its own evidence, fix the actual cause, and prove the fix with a measurement. This skill came from a real case where a confident AI diagnosis named the wrong driver, the crash dump named the right one, and a later "it's laggy" complaint turned out to be a power driver pinning the CPU far below its rated speed - invisible in Task Manager.
 
@@ -15,7 +15,7 @@ All scripts live in `scripts/` next to this file; reference docs in `references/
 - **Evidence beats theories.** A pasted diagnosis - from another AI, a forum, a friend - is a hypothesis. Check it against the machine's own records (crash dumps, event logs, measurements) before acting on it. In the source case the blamed driver never appeared in a single crash - even though the vendor changelog it quoted was genuine. A true fact can still support a wrong conclusion: check whether the quoted fix matches *this* failure, and look for vendor notes in the package itself (component `ReleaseNotes.txt` files), not only on the website, before calling a quote made up.
 - **Read before you write.** Gather everything read-only first. Change things only once the evidence points somewhere, because every change also changes the evidence.
 - **One change, then measure.** Each fix is a hypothesis test: change one thing, re-measure the same way, keep or revert. Bundled "update everything" runs make it impossible to tell what helped - in the source case a vendor chipset installer quietly made the CPU problem worse, and only per-version measurement showed it.
-- **Always leave a way back.** Restore point, registry exports and an undo script before the first change, saved in a durable folder such as `%USERPROFILE%\laptop-doctor\<yyyy-mm-dd>\`. Temp/scratch folders can be wiped on reboot, and you will reboot.
+- **Always leave a way back.** Restore point, registry exports and an undo script before the first change, saved in a durable folder such as `%USERPROFILE%\wintriage\<yyyy-mm-dd>\`. Temp/scratch folders can be wiped on reboot, and you will reboot.
 - **Say what you don't know.** If a number comes from one counter only, or a forum claim couldn't be verified, say so. Users act on your confidence.
 
 ## Workflow
@@ -27,7 +27,7 @@ Get the symptoms and when they started. "Suddenly" means something changed - a d
 Then take the read-only snapshot (no admin, changes nothing):
 
 ```
-scripts\collect-evidence.ps1 -Days 45 -OutFile %USERPROFILE%\laptop-doctor\<date>\evidence.txt
+scripts\collect-evidence.ps1 -Days 45 -OutFile %USERPROFILE%\wintriage\<date>\evidence.txt
 ```
 
 Read all of it. It covers crashes and unexpected shutdowns, archived crash buckets, the noisiest event sources, power-policy spam, live CPU state, thermals, battery/charger, third-party drivers, Wi-Fi events, broken devices, and startup items. Then follow whichever branches below match - often more than one.

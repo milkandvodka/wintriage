@@ -1,13 +1,13 @@
-<#
+﻿<#
 .SYNOPSIS
   Runs WinDbg's !analyze -v on kernel dumps and prints only what matters: bugcheck, bucket, faulting image, stack,
   hardware ID - and for 0x9F subcode 4 (PnP lock timeout) the stack of the thread HOLDING the lock, where the real
   culprit is. Also lists the bucket of every archived WER crash report (Report.wer) found under -Path.
   Read-only. Needs WinDbg:  winget install --id Microsoft.WinDbg -e   (symbols download from Microsoft's public server)
 .EXAMPLE
-  powershell -NoProfile -ExecutionPolicy Bypass -File analyze-dump.ps1 -Path C:\Users\me\laptop-doctor\2026-12-01\crash
+  powershell -NoProfile -ExecutionPolicy Bypass -File analyze-dump.ps1 -Path C:\Users\me\wintriage\2026-12-01\crash
 #>
-param([Parameter(Mandatory)][string]$Path, [string]$SymCache = "$env:LOCALAPPDATA\laptop-doctor\symbols", [switch]$Raw)
+param([Parameter(Mandatory)][string]$Path, [string]$SymCache = "$env:LOCALAPPDATA\wintriage\symbols", [switch]$Raw)
 
 $pkg = Get-AppxPackage Microsoft.WinDbg
 if (-not $pkg) { throw 'WinDbg is not installed. Run: winget install --id Microsoft.WinDbg -e' }

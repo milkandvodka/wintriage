@@ -2,7 +2,7 @@
 .SYNOPSIS
   Read-only health snapshot of a Windows laptop/PC. Changes nothing, needs no admin.
 .EXAMPLE
-  powershell -NoProfile -ExecutionPolicy Bypass -File collect-evidence.ps1 -Days 45 -OutFile C:\Users\me\laptop-doctor\2026-12-01\evidence.txt
+  powershell -NoProfile -ExecutionPolicy Bypass -File collect-evidence.ps1 -Days 45 -OutFile C:\Users\me\wintriage\2026-12-01\evidence.txt
 #>
 param([int]$Days = 30, [string]$OutFile)
 $ErrorActionPreference = 'SilentlyContinue'

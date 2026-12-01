@@ -1,6 +1,6 @@
 # Making changes safely - snippets
 
-Use a durable folder for everything you write: `%USERPROFILE%\laptop-doctor\<yyyy-mm-dd>\` (logs, backups, undo script, copies of dumps). Scratch/temp folders can be wiped on reboot.
+Use a durable folder for everything you write: `%USERPROFILE%\wintriage\<yyyy-mm-dd>\` (logs, backups, undo script, copies of dumps). Scratch/temp folders can be wiped on reboot.
 
 ## One elevated script, one UAC prompt
 Write the changes into a .ps1, tell the user a UAC prompt is coming and what it does, then:
@@ -14,7 +14,7 @@ Inside the script: `Start-Transcript -Path $Log` at the top, `Stop-Transcript` a
 Enable-ComputerRestore -Drive 'C:\'          # turns System Protection on if it was off - mention this to the user
 $k = 'HKLM:\Software\Microsoft\Windows NT\CurrentVersion\SystemRestore'
 New-ItemProperty $k -Name SystemRestorePointCreationFrequency -Value 0 -PropertyType DWord -Force | Out-Null   # allow more than one per 24 h
-Checkpoint-Computer -Description 'Before laptop-doctor changes' -RestorePointType MODIFY_SETTINGS
+Checkpoint-Computer -Description 'Before wintriage changes' -RestorePointType MODIFY_SETTINGS
 Remove-ItemProperty $k -Name SystemRestorePointCreationFrequency
 reg export "HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>" "$dir\backup\svc-<ServiceName>.reg" /y
 ```

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Compares this HP PC against HP's own reference catalog for its exact platform (the list HP Image Assistant uses).
   Read-only: downloads the public catalog (and with -Details each SoftPaq's small .cva metadata file), installs nothing.
@@ -9,7 +9,7 @@
 #>
 param(
   [string]$Platform = (Get-CimInstance Win32_BaseBoard).Product,
-  [string]$Work = (Join-Path $env:LOCALAPPDATA 'laptop-doctor\hp-catalog'),
+  [string]$Work = (Join-Path $env:LOCALAPPDATA 'wintriage\hp-catalog'),
   [switch]$Details
 )
 $ErrorActionPreference = 'Stop'

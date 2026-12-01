@@ -1,11 +1,11 @@
-<#
+﻿<#
 .SYNOPSIS
   Copies kernel minidumps and Windows' archived crash reports (WER) into a folder you can read without admin.
   Copy only - nothing on the system is changed. Run it normally: it re-launches itself elevated (one UAC prompt).
 .EXAMPLE
-  powershell -NoProfile -ExecutionPolicy Bypass -File copy-crash-evidence.ps1 -Dest C:\Users\me\laptop-doctor\2026-12-01\crash
+  powershell -NoProfile -ExecutionPolicy Bypass -File copy-crash-evidence.ps1 -Dest C:\Users\me\wintriage\2026-12-01\crash
 #>
-param([string]$Dest = "$env:USERPROFILE\laptop-doctor\$(Get-Date -Format yyyy-MM-dd)\crash", [string]$Sid)
+param([string]$Dest = "$env:USERPROFILE\wintriage\$(Get-Date -Format yyyy-MM-dd)\crash", [string]$Sid)
 
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $admin) {

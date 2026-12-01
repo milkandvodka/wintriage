@@ -1,4 +1,4 @@
-# laptop-doctor
+# wintriage
 
 A [Claude Code](https://claude.com/claude-code) skill that diagnoses a misbehaving Windows laptop **from the machine's own evidence** - crash dumps, event logs, real measurements - fixes the actual cause one change at a time, and proves the fix. The scripts also work on their own, without Claude.
 
@@ -50,18 +50,18 @@ Honest caveats: one run per configuration, on the machine the skill was built fr
 Requires Windows 10/11 and PowerShell 5.1 (built in). Optional: WinDbg (`winget install --id Microsoft.WinDbg -e`) for dumps, 7-Zip for unpacking driver packages.
 
 ```powershell
-git clone https://github.com/milkandvodka/laptop-doctor "$env:USERPROFILE\.claude\skills\laptop-doctor"
+git clone https://github.com/milkandvodka/wintriage "$env:USERPROFILE\.claude\skills\wintriage"
 ```
 
 Then just describe the problem to Claude Code: *"my laptop got laggy this week"*, *"wifi keeps disconnecting and the wifi icon disappeared"*, *"blue screen last night, what caused it?"*, *"another AI says driver X is the problem, is it right?"*
 
 ### Using the scripts without Claude
 ```powershell
-cd "$env:USERPROFILE\.claude\skills\laptop-doctor\scripts"
-powershell -NoProfile -ExecutionPolicy Bypass -File .\collect-evidence.ps1 -Days 30 -OutFile "$env:USERPROFILE\laptop-doctor\evidence.txt"
+cd "$env:USERPROFILE\.claude\skills\wintriage\scripts"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\collect-evidence.ps1 -Days 30 -OutFile "$env:USERPROFILE\wintriage\evidence.txt"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\cpu-ghz.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\copy-crash-evidence.ps1          # one UAC prompt, copies only
-powershell -NoProfile -ExecutionPolicy Bypass -File .\analyze-dump.ps1 -Path "$env:USERPROFILE\laptop-doctor\<date>\crash"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\analyze-dump.ps1 -Path "$env:USERPROFILE\wintriage\<date>\crash"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\hp-catalog.ps1 -Details          # HP machines
 ```
 
